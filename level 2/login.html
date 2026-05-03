@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login Form</title>
+
+    <!-- Bootstrap CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light d-flex justify-content-center align-items-center vh-100">
+
+    <div class="card shadow p-4" style="width: 350px;">
+        <h3 class="text-center mb-4">Login</h3>
+
+        <form id="loginForm">
+            <div class="mb-3">
+                <label class="form-label">Name</label>
+                <input type="text" id="name" class="form-control" placeholder="Enter name">
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Email</label>
+                <input type="email" id="email" class="form-control" placeholder="Enter email">
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Password</label>
+                <input type="password" id="password" class="form-control" placeholder="Enter password">
+            </div>
+
+            <button type="submit" class="btn btn-primary w-100">Login</button>
+
+            <p id="message" class="text-center mt-3"></p>
+        </form>
+    </div>
+
+    <script>
+        const form = document.getElementById("loginForm");
+
+        form.addEventListener("submit", function(e) {
+            e.preventDefault(); // stop page reload
+
+            let name = document.getElementById("name").value.trim();
+            let email = document.getElementById("email").value.trim();
+            let password = document.getElementById("password").value.trim();
+            let message = document.getElementById("message");
+
+            // Validation
+            if (name === "" || email === "" || password === "") {
+                message.textContent = "All fields are required!";
+                message.style.color = "red";
+                return;
+            }
+
+            if (!email.includes("@")) {
+                message.textContent = "Enter a valid email!";
+                message.style.color = "red";
+                return;
+            }
+
+            // Success
+            message.textContent = "Login Successful!";
+            message.style.color = "green";
+
+            // Optional: store in localStorage
+            localStorage.setItem("userName", name);
+            localStorage.setItem("userEmail", email);
+
+            console.log("User Logged In:", { name, email, password });
+        });
+    </script>
+
+</body>
+</html>
